@@ -52,7 +52,7 @@ Cualquier otro hosting compatible con Next.js (Node 18+) funciona igual: `npm ru
 ## Estructura relevante
 
 - `app/` — páginas (home, `/charlas`, `/talleres`, `/consultoria-ia`, `/contacto`, `/aviso-de-privacidad`).
-- `components/` — UI reutilizable (`ServiceLeadForm`, `ConsultingWizard`, `StickyCTA`, CTAs).
+- `components/` — UI reutilizable (`ServiceLeadForm`, `TopicLink`, `MobileCTA`, CTAs).
 - `lib/` — capa de leads (`leads.ts`, expuesta vía `/api/leads`), analytics, WhatsApp y UTM.
 - `data/` — contenido de servicios, talleres y el perfil de Miguel.
 
