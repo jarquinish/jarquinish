@@ -49,19 +49,21 @@ const LEAD_TYPE_LABELS: Record<LeadType, string> = {
 };
 
 /**
- * Single choke point for outbound leads. Forwards to whatever generic
- * webhook is configured (Zapier / Make / n8n / a CRM's native inbound
- * webhook) and/or emails the lead directly via Resend — both are optional
- * and independent, so either, both, or neither can be active without
+ * Single choke point for outbound leads. Stores the lead in Supabase,
+ * forwards it to whatever generic webhook is configured (Zapier / Make /
+ * n8n / a CRM's native inbound webhook) and/or emails it via Resend — all
+ * optional and independent, so any combination can be active without
  * touching call sites.
  */
 export async function submitLead(payload: LeadPayload): Promise<SubmitLeadResult> {
   const webhookUrl = process.env.LEADS_WEBHOOK_URL;
   const resendApiKey = process.env.RESEND_API_KEY;
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SECRET_KEY;
 
-  if (!webhookUrl && !resendApiKey) {
+  if (!webhookUrl && !resendApiKey && !supabaseUrl && !supabaseKey) {
     // eslint-disable-next-line no-console
-    console.log("[leads] no hay transporte configurado (LEADS_WEBHOOK_URL / RESEND_API_KEY), lead solo en logs:", {
+    console.log("[leads] no hay transporte configurado (SUPABASE_URL / LEADS_WEBHOOK_URL / RESEND_API_KEY), lead solo en logs:", {
       leadType: payload.leadType,
       source: payload.source,
     });
@@ -69,6 +71,7 @@ export async function submitLead(payload: LeadPayload): Promise<SubmitLeadResult
   }
 
   const tasks: Promise<SubmitLeadResult>[] = [];
+  if (supabaseUrl || supabaseKey) tasks.push(saveToSupabase(supabaseUrl, supabaseKey, payload));
   if (webhookUrl) tasks.push(forwardToWebhook(webhookUrl, payload));
   if (resendApiKey) tasks.push(sendLeadEmail(resendApiKey, payload));
 
@@ -76,7 +79,65 @@ export async function submitLead(payload: LeadPayload): Promise<SubmitLeadResult
   const ok = results.some((r) => r.ok);
   const errors = results.filter((r) => !r.ok).map((r) => r.error);
 
+  // Un canal puede fallar aunque otro entregue el lead: que quede en logs.
+  if (errors.length > 0) {
+    // eslint-disable-next-line no-console
+    console.error("[leads] falló al menos un canal de entrega:", errors.join(" · "));
+  }
+
   return ok ? { ok: true } : { ok: false, error: errors.join(" · ") };
+}
+
+/**
+ * Inserts the lead in `public.leads` through Supabase's REST API. Server-only:
+ * the secret key bypasses RLS and must never get a NEXT_PUBLIC_ prefix. Errors
+ * carry only status/code, since Postgres messages can echo the lead's data.
+ */
+async function saveToSupabase(
+  url: string | undefined,
+  secretKey: string | undefined,
+  payload: LeadPayload,
+): Promise<SubmitLeadResult> {
+  if (!url || !secretKey) {
+    return { ok: false, error: "Supabase incompleto: faltan SUPABASE_URL o SUPABASE_SECRET_KEY" };
+  }
+
+  const { contact } = payload;
+
+  try {
+    const response = await fetch(`${url.trim().replace(/\/+$/, "")}/rest/v1/leads`, {
+      method: "POST",
+      headers: {
+        apikey: secretKey.trim(),
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        lead_type: payload.leadType,
+        source: payload.source,
+        campaign: payload.campaign,
+        nombre: contact.nombre,
+        empresa: contact.empresa,
+        cargo: contact.cargo,
+        email: contact.email,
+        whatsapp: contact.whatsapp,
+        ciudad: contact.ciudad,
+        requirements: payload.requirements ?? {},
+        utm: payload.utm ?? {},
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+
+    if (!response.ok) {
+      const body = await response.json().catch(() => null);
+      const code = typeof body?.code === "string" ? ` (${body.code})` : "";
+      return { ok: false, error: `Supabase respondió ${response.status}${code}` };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "No se pudo conectar con Supabase" };
+  }
 }
 
 async function forwardToWebhook(webhookUrl: string, payload: LeadPayload): Promise<SubmitLeadResult> {

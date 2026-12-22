@@ -30,6 +30,8 @@ como *Environment Variables* del proyecto:
 | Variable | Requerida | Para qué |
 |---|---|---|
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Sí | Número de WhatsApp en formato internacional sin signos (ej. `5215512345678`). Sin esto, los botones de WhatsApp no se muestran. |
+| `SUPABASE_URL` | Recomendada | URL del proyecto de Supabase (`https://<ref>.supabase.co`) donde se guarda cada lead, en la tabla `public.leads`. |
+| `SUPABASE_SECRET_KEY` | Recomendada | Llave secreta (`sb_secret_...`) del mismo proyecto. Solo servidor: nunca usar el prefijo `NEXT_PUBLIC_`. |
 | `LEADS_WEBHOOK_URL` | Recomendada | Endpoint (Zapier, Make, n8n o el webhook nativo de un CRM) al que se reenvía cada lead enviado desde los formularios. Sin esto, los leads solo quedan en los logs del servidor. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Opcional | ID de medición de Google Analytics 4 (`G-XXXXXXX`). Sin esto, los eventos de conversión (`cta_charla_click`, `whatsapp_click`, `form_complete`, etc.) se registran solo en `dataLayer`, sin enviarse a GA. |
 | `NEXT_PUBLIC_SITE_URL` | Recomendada | URL pública del sitio (ej. `https://miguel-jarquin.com`), sin slash final. Se usa para que las imágenes de Open Graph/Twitter (generadas en `app/opengraph-image.tsx`) resuelvan a la URL real en vez de `localhost`. |
