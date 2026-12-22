@@ -1,332 +1,270 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
-import { Reveal } from "@/components/motion/Reveal";
-import { ParallaxImage } from "@/components/motion/ParallaxImage";
-import { ServicesSection } from "@/components/ServicesSection";
-import { InlineCTA } from "@/components/InlineCTA";
+import Link from "next/link";
 import { FinalCTA } from "@/components/FinalCTA";
+import { ServiceCta } from "@/components/ServiceCta";
+import { Reveal } from "@/components/motion/Reveal";
+import { conferencias, consultingAreas } from "@/data/services";
 import {
   brands,
   careerTimeline,
-  expertiseAreas,
   profile,
   successCases,
   summaryStats,
   teachingInstitutions,
 } from "@/data/profile";
-import { CartIcon, ChartIcon, MegaphoneIcon, PeopleIcon, TargetIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const EXPERTISE_ICONS: Record<string, typeof TargetIcon> = {
-  "Estrategia de marca": TargetIcon,
-  "Posicionamiento de marca": ChartIcon,
-  "E-commerce y retail": CartIcon,
-  "Marketing digital": MegaphoneIcon,
-  "Comunicación estratégica": PeopleIcon,
-};
-
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden px-6 py-24 sm:py-32">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 15% 20%, rgba(34,199,214,0.20), transparent 45%), radial-gradient(circle at 85% 15%, rgba(57,119,246,0.14), transparent 40%), radial-gradient(circle 1.5px, rgba(243,241,235,0.08) 1.5px, transparent 1.5px)",
-            backgroundSize: "auto, auto, 28px 28px",
-          }}
-        />
-        <div className="mx-auto grid max-w-5xl items-center gap-12 sm:grid-cols-2">
-          <Reveal className="text-center sm:text-left" y={20}>
-            <h1 className="text-4xl font-bold uppercase leading-tight tracking-tight text-ink sm:text-6xl">
-              Miguel
-              <br />
-              <span className="italic text-gold">Jarquín</span>
+      {/* Portada: la foto en el escenario es la prueba, así que manda ella. */}
+      <section className="relative overflow-hidden">
+        <div className="wrap relative z-10 grid lg:min-h-[41rem] lg:grid-cols-[1.08fr_1fr] lg:items-center">
+          <div className="pb-8 pt-14 sm:py-20 lg:pr-10">
+            <h1 className="title-xl">
+              La IA no es magia.{" "}
+              <span className="block text-gold">Es trabajo bien pensado.</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-md text-lg text-ink/70 sm:mx-0">{profile.title}</p>
-            <p className="mx-auto mt-4 max-w-sm text-sm font-semibold uppercase tracking-wide text-ink/50 sm:mx-0">
-              {profile.tagline.join(" ")}
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/80 sm:text-xl">
+              Doy conferencias que tu audiencia puede aplicar al día siguiente y ayudo a empresas a
+              llevar la IA a sus ventas, su marketing y su operación.
             </p>
-          </Reveal>
-
-          <Reveal
-            delay={0.15}
-            scale={0.96}
-            className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-3xl shadow-xl"
-          >
-            <ParallaxImage
-              src="/miguel/miguel-jarquin-hero.jpg"
-              alt="Miguel Jarquín"
-              priority
-              sizes="(min-width: 640px) 384px, 90vw"
-              className="h-full w-full"
-              strength={30}
-            />
-          </Reveal>
-        </div>
-
-        <div className="relative mx-auto mt-16 grid max-w-2xl grid-cols-2 gap-6 text-center sm:grid-cols-4">
-          {summaryStats.map((stat, i) => (
-            <Reveal key={stat.label} delay={i * 0.08}>
-              <p className="text-3xl font-bold text-accent sm:text-4xl">{stat.value}</p>
-              <p className="mt-1 text-xs uppercase tracking-wide text-ink/60">{stat.label}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Diagnóstico IA */}
-      <section className="border-t border-ink/10 bg-surface px-6 py-14">
-        <Reveal className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-gold">
-              Diagnóstico gratuito · 3-5 minutos
-            </p>
-            <h2 className="mt-2 text-xl font-bold text-ink sm:text-2xl">
-              ¿Qué tan preparada está tu empresa para trabajar con IA?
-            </h2>
-            <p className="mt-2 max-w-md text-sm text-ink/60">
-              Una conversación breve para detectar oportunidades reales de IA y automatización en
-              tu negocio.
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <ServiceCta
+                variant="charla"
+                href="/charlas#contratar"
+                label="Invítame a tu evento"
+                placement="hero"
+              />
+              <ServiceCta
+                variant="consultoria"
+                href="/consultoria-ia"
+                label="Quiero IA en mi empresa"
+                placement="hero"
+                className="btn-secondary"
+              />
+            </div>
+            <p className="mt-9 text-base text-ink/70">
+              <span className="font-semibold text-ink">{profile.name}</span>
+              <br />
+              {profile.title}
             </p>
           </div>
-          <Link
-            href="/diagnostico"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gold px-6 py-4 text-sm font-semibold uppercase tracking-wide text-paper transition hover:opacity-90"
-          >
-            Hacer mi diagnóstico →
-          </Link>
-        </Reveal>
+        </div>
+        <div className="relative h-[30rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[50%]">
+          <Image
+            src="/charlas/charla-03-presentando-ia.jpg"
+            alt="Miguel Jarquín en el escenario durante una conferencia; en la pantalla se lee: La IA no es magia"
+            fill
+            priority
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-[50%_38%]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-b from-paper via-transparent via-20% to-paper/60 lg:bg-gradient-to-r lg:from-paper lg:via-transparent lg:via-35% lg:to-transparent"
+          />
+        </div>
       </section>
 
-      {/* Speaker */}
-      <section id="speaker" className="border-t border-ink/10 px-6 py-20">
-        <div className="mx-auto grid max-w-4xl gap-10 sm:grid-cols-[auto_1fr] sm:items-start">
-          <Reveal scale={0.85} className="relative mx-auto h-32 w-32 shrink-0 overflow-hidden rounded-full sm:mx-0">
+      {/* Cifras */}
+      <section className="border-y border-ink/10">
+        <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4">
+          {summaryStats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse">
+              <dt className="mt-1 text-base text-ink/70">{stat.label}</dt>
+              <dd className="title-lg">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Conferencias */}
+      <section className="py-20 sm:py-28">
+        <div className="wrap">
+          <div className="grid gap-6 lg:grid-cols-[1.08fr_1fr] lg:items-end">
+            <h2 className="title-lg max-w-xl">Conferencias que siguen trabajando cuando se apaga el micrófono</h2>
+            <p className="max-w-lg text-lg text-ink/75">
+              Cada una se adapta a tu industria, al nivel de la audiencia y al objetivo del evento.
+            </p>
+          </div>
+
+          <ul className="mt-12 border-t border-ink/15">
+            {conferencias.map((c) => (
+              <li key={c.tema} className="border-b border-ink/15">
+                <Link
+                  href={`/charlas?tema=${encodeURIComponent(c.tema)}#contratar`}
+                  className="group grid gap-2 py-7 transition hover:bg-ink/[0.03] sm:py-8 lg:grid-cols-[1.08fr_1fr] lg:gap-0"
+                >
+                  <h3 className="title-md transition group-hover:text-gold lg:pr-10">{c.tema}</h3>
+                  <div>
+                    <p className="max-w-lg text-ink/80">{c.promesa}</p>
+                    <p className="mt-2 text-sm text-ink/60">{c.para}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10">
+            <ServiceCta
+              variant="charla"
+              href="/charlas"
+              label="Ver temas, formatos y fechas"
+              placement="home_conferencias"
+              className="btn-secondary"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* En escena */}
+      <section aria-label="Miguel Jarquín en escena" className="wrap grid gap-3 sm:grid-cols-3 sm:gap-4">
+        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-xl sm:col-span-2 sm:aspect-auto sm:min-h-[26rem]">
+          <Image
+            src="/charlas/charla-07-auditorio-masivo.jpg"
+            alt="Miguel Jarquín, a la derecha, con otros participantes en el escenario de un auditorio lleno"
+            fill
+            sizes="(min-width: 640px) 66vw, 100vw"
+            className="object-cover object-[60%_50%]"
+          />
+        </Reveal>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-1 sm:gap-4">
+          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-xl">
             <Image
-              src="/miguel/miguel-jarquin-avatar.jpg"
-              alt="Miguel Jarquín sonriendo"
+              src="/charlas/charla-05-presentando.jpg"
+              alt="Miguel Jarquín explica el cuadrante de decisión del asesor moderno"
               fill
-              sizes="128px"
+              sizes="(min-width: 640px) 33vw, 50vw"
               className="object-cover"
             />
           </Reveal>
+          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-xl">
+            <Image
+              src="/charlas/charla-01-auditorio.jpg"
+              alt="Público durante una conferencia de Miguel Jarquín"
+              fill
+              sizes="(min-width: 640px) 33vw, 50vw"
+              className="object-cover object-[50%_60%]"
+            />
+          </Reveal>
+        </div>
+      </section>
 
-          <Reveal delay={0.1}>
-            <h2 className="text-2xl font-bold uppercase text-ink sm:text-4xl">Sobre Miguel</h2>
+      {/* Consultoría */}
+      <section className="py-20 sm:py-28">
+        <div className="wrap grid gap-12 lg:grid-cols-[1.08fr_1fr]">
+          <div className="lg:pr-10">
+            <h2 className="title-lg">No necesitas más herramientas. Necesitas saber cuáles implementar.</h2>
+            <p className="mt-6 max-w-lg text-lg text-ink/75">
+              Empiezo por el problema de negocio, no por la tecnología. Juntos decidimos qué vale la
+              pena automatizar, lo implemento y capacito a tu equipo para usarlo.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <ServiceCta
+                variant="consultoria"
+                href="/consultoria-ia"
+                label="Conocer la consultoría"
+                placement="home_consultoria"
+              />
+              <Link href="/diagnostico" className="btn-secondary">
+                Hacer el diagnóstico gratis
+              </Link>
+            </div>
+            <p className="mt-4 text-sm text-ink/60">
+              El diagnóstico toma de 3 a 5 minutos y muestra tu resultado al terminar.
+            </p>
+          </div>
+          <dl className="divide-y divide-ink/15 border-y border-ink/15">
+            {consultingAreas.map((area) => (
+              <div key={area.nombre} className="py-6">
+                <dt className="title-md">{area.nombre}</dt>
+                <dd className="mt-2 text-ink/75">{area.ejemplos}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-            <p className="mt-6 text-ink/70">{profile.summary}</p>
+      {/* Sobre Miguel */}
+      <section id="sobre-miguel" className="bg-carbon py-20 sm:py-28">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-xl lg:sticky lg:top-28 lg:self-start">
+            <Image
+              src="/miguel/miguel-jarquin-avatar.jpg"
+              alt="Retrato de Miguel Jarquín"
+              fill
+              sizes="(min-width: 1024px) 420px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div>
+            <h2 className="title-lg">Hablo de lo que hago todos los días</h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
+              Dirijo el marketing y el posicionamiento de SOC Asesores. Antes fundé el Departamento de
+              Comunicación Digital de la UNAM, dirigí la comunicación digital de Notimex y trabajé en
+              marketing para Nike México. Lo que cuento en el escenario viene de ahí: de equipos,
+              campañas y procesos reales.
+            </p>
 
-            <blockquote className="mt-6 text-xl font-medium text-ink sm:text-2xl">
-              “{profile.quote}”
-            </blockquote>
-
-            <ul className="mt-6 space-y-2 text-sm text-ink/70">
-              {profile.education.map((item) => (
-                <li key={item}>{item}</li>
+            <h3 className="title-md mt-12">Trayectoria</h3>
+            <ol className="mt-5 divide-y divide-ink/10 border-y border-ink/10">
+              {[...careerTimeline].reverse().map((step) => (
+                <li key={step.period} className="grid gap-1 py-4 sm:grid-cols-[9.5rem_1fr]">
+                  <p className="tabular-nums text-ink/60">{step.period}</p>
+                  <p>
+                    <span className="font-semibold">{step.org}</span>
+                    <span className="block text-ink/70">{step.role}</span>
+                  </p>
+                </li>
               ))}
-            </ul>
+            </ol>
 
-            <div className="mt-10">
-              <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">Docencia</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {teachingInstitutions.map((institution) => (
-                  <span
-                    key={institution}
-                    className="rounded-full border border-ink/15 px-4 py-1.5 text-sm text-ink/80"
-                  >
-                    {institution}
-                  </span>
-                ))}
+            <div className="mt-12 grid gap-10 sm:grid-cols-2">
+              <div>
+                <h3 className="title-md">Formación</h3>
+                <ul className="mt-4 space-y-3 text-ink/75">
+                  {profile.education.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="title-md">Docencia</h3>
+                <ul className="mt-4 space-y-3 text-ink/75">
+                  {teachingInstitutions.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </div>
             </div>
-
-            <div className="mt-12">
-              <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
-                Trayectoria profesional
-              </p>
-              <ol className="mt-4 space-y-4 border-l-2 border-ink/10 pl-5">
-                {careerTimeline.map((step) => (
-                  <li key={step.period}>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-accent">
-                      {step.period}
-                    </p>
-                    <p className="text-sm font-medium text-ink">{step.role}</p>
-                    <p className="text-sm text-ink/60">{step.org}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="relative mt-12 aspect-[3/1] w-full max-w-md overflow-hidden rounded-2xl shadow-lg">
-              <Image
-                src="/miguel/ai-jarquin-logo.jpg"
-                alt="AI Jarquín — Ideas que mueven personas"
-                fill
-                sizes="(min-width: 640px) 448px, 90vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
+          </div>
         </div>
       </section>
-      <InlineCTA
-        variant="charla"
-        href="/charlas"
-        label="CONTRATA UNA CHARLA →"
-        placement="after_speaker"
-        heading="¿Buscas inspirar a tu audiencia con un tema de IA, marketing o marca?"
-      />
 
-      {/* IA */}
-      <section id="ia" className="px-6 py-20">
-        <div className="mx-auto grid max-w-5xl items-center gap-12 sm:grid-cols-2">
-          <Reveal delay={0.15} scale={0.96} className="relative order-first mx-auto aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-xl sm:order-last">
-            <ParallaxImage
-              src="/stock/ia-data-abstracta.jpg"
-              alt="Representación abstracta de datos e inteligencia artificial"
-              sizes="(min-width: 640px) 500px, 90vw"
-              className="h-full w-full"
-              strength={25}
-            />
-          </Reveal>
-
-          <Reveal className="text-center sm:text-left">
-            <h2 className="text-2xl font-bold uppercase text-ink sm:text-4xl">Análisis de DATA</h2>
-            <p className="mt-4 text-ink/70">{profile.dataStatement}</p>
-            <p className="mt-4 text-ink/70">
-              Aplico esa misma disciplina de datos para ayudar a empresas a identificar dónde la
-              inteligencia artificial puede reducir trabajo manual, mejorar la experiencia del
-              cliente y generar nuevas oportunidades de negocio.
-            </p>
-          </Reveal>
-        </div>
-        <p className="mt-2 text-center text-xs text-ink/40">Imagen generada con IA (Midjourney)</p>
-      </section>
-      <InlineCTA
-        variant="consultoria"
-        href="/consultoria-ia"
-        label="HABLEMOS DE TU PROYECTO DE IA →"
-        placement="after_ia_section"
-        heading="¿Tienes un proceso que podría automatizarse con IA?"
-      />
-
-      {/* Expertise */}
-      <section id="expertise" className="px-6 py-20">
-        <div className="mx-auto grid max-w-5xl items-center gap-12 sm:grid-cols-2">
-          <Reveal className="text-center sm:text-left">
-            <h2 className="text-2xl font-bold uppercase text-ink sm:text-4xl">Expertise</h2>
-            <p className="mt-4 text-ink/70">
-              Marketing, marca, ventas y tecnología, aplicados de forma práctica en talleres para
-              equipos.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 sm:justify-start">
-              {expertiseAreas.map((area, i) => {
-                const Icon = EXPERTISE_ICONS[area.name];
-                return (
-                  <Reveal key={area.name} delay={i * 0.06}>
-                    <span className="flex items-center gap-2 rounded-full border border-ink/15 bg-surface px-5 py-2 text-sm font-semibold uppercase tracking-wide text-ink/80 transition hover:-translate-y-0.5 hover:shadow-md">
-                      {Icon && <Icon className="h-4 w-4 text-accent" />}
-                      {area.name}
-                    </span>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.15} scale={0.96} className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-xl">
-            <ParallaxImage
-              src="/stock/marketing-strategy.jpg"
-              alt="Diagrama de estrategia de marketing"
-              sizes="(min-width: 640px) 500px, 90vw"
-              className="h-full w-full"
-              strength={25}
-            />
-          </Reveal>
-        </div>
-        <p className="mt-2 text-center text-xs text-ink/40">Imagen de stock</p>
-      </section>
-      <InlineCTA
-        variant="taller"
-        href="/talleres"
-        label="COTIZA UN TALLER →"
-        placement="after_expertise"
-        heading="¿Quieres que tu equipo desarrolle habilidades prácticas de IA?"
-      />
-
-      <ServicesSection />
-
-      {/* Projects */}
-      <section id="projects" className="px-6 py-20">
-        <div className="mx-auto max-w-6xl">
-          <Reveal className="text-center">
-            <h2 className="text-2xl font-bold uppercase text-ink sm:text-4xl">Casos de éxito</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-ink/70">
-              Proyectos e implementaciones que he liderado a lo largo de mi carrera, en
-              estrategia, marca y tecnología.
-            </p>
-          </Reveal>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {successCases.map((item, i) => (
-              <Reveal key={item.name} delay={i * 0.08} className="h-full">
-                <div className="h-full rounded-2xl border border-ink/10 bg-surface p-6 transition hover:-translate-y-1 hover:shadow-lg">
-                  <h3 className="font-bold uppercase text-ink">{item.name}</h3>
-                  <p className="mt-2 text-sm text-ink/70">{item.description}</p>
-                </div>
-              </Reveal>
+      {/* Experiencia */}
+      <section id="proyectos" className="py-20 sm:py-28">
+        <div className="wrap">
+          <h2 className="title-lg max-w-2xl">Proyectos que he liderado</h2>
+          <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {successCases.map((item) => (
+              <div key={item.name} className="border-t border-ink/25 pt-5">
+                <h3 className="title-md">{item.name}</h3>
+                <p className="mt-3 text-ink/75">{item.description}</p>
+              </div>
             ))}
           </div>
 
-          <Reveal className="mt-16 text-center" delay={0.1}>
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
-              Marcas y organizaciones con las que he colaborado
-            </p>
-            <div className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-2">
-              {brands.map((brand) => (
-                <span
-                  key={brand}
-                  className="rounded-full border border-ink/10 px-4 py-1.5 text-sm text-ink/70"
-                >
-                  {brand}
-                </span>
-              ))}
-            </div>
-          </Reveal>
+          <h3 className="mt-20 text-base text-ink/60">Marcas y organizaciones con las que he colaborado</h3>
+          <p className="mt-4 max-w-5xl text-xl font-medium leading-relaxed text-ink/85 sm:text-2xl sm:leading-relaxed">
+            {brands.join(", ")}.
+          </p>
         </div>
       </section>
-
-      <section className="border-t border-ink/10 px-6 py-16 text-center">
-        <Reveal>
-          <p className="mx-auto max-w-2xl text-lg font-medium text-ink sm:text-xl">
-            “{profile.vision}”
-          </p>
-        </Reveal>
-      </section>
-
-      <div className="border-y border-ink/10 bg-paper px-6 py-12 text-center sm:py-16">
-        <Reveal>
-          <p className="mx-auto max-w-2xl text-xl font-medium text-ink sm:text-2xl">
-            ¿Tienes un proyecto en mente?
-          </p>
-          <div className="mt-6">
-            <Link
-              href="/contacto"
-              className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-4 text-sm font-semibold uppercase tracking-wide text-paper transition hover:-translate-y-0.5 hover:opacity-90 hover:shadow-lg"
-            >
-              QUIERO TRABAJAR CONTIGO →
-            </Link>
-          </div>
-        </Reveal>
-      </div>
 
       <FinalCTA />
     </>

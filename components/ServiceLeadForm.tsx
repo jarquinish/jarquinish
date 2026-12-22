@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import type { LeadRequirements, LeadType } from "@/lib/leads";
 import { trackEvent } from "@/lib/analytics";
 import { captureUtmContext } from "@/lib/utm";
+import { charlasTemas } from "@/data/services";
+import { TOPIC_EVENT } from "./TopicLink";
 
 type LeadTypeOption = {
   value: LeadType;
@@ -11,10 +13,10 @@ type LeadTypeOption = {
 };
 
 const LEAD_TYPE_OPTIONS: LeadTypeOption[] = [
-  { value: "charla", label: "Charla / Conferencia" },
-  { value: "taller", label: "Taller / Capacitación" },
+  { value: "charla", label: "Conferencia" },
+  { value: "taller", label: "Taller" },
   { value: "consultoria", label: "Consultoría de IA" },
-  { value: "marketing", label: "Proyecto de Marketing / Branding" },
+  { value: "marketing", label: "Proyecto de marketing o marca" },
   { value: "otro", label: "Otro" },
 ];
 
@@ -24,6 +26,7 @@ type Props = {
   campaign?: string;
   lockLeadType?: boolean;
   title?: string;
+  submitLabel?: string;
 };
 
 export function ServiceLeadForm({
@@ -32,11 +35,25 @@ export function ServiceLeadForm({
   campaign,
   lockLeadType = false,
   title = "Solicita información",
+  submitLabel = "Enviar",
 }: Props) {
   const [leadType, setLeadType] = useState<LeadType | "">(defaultLeadType ?? "");
   const [hasStarted, setHasStarted] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const [tema, setTema] = useState("");
+
+  // El tema puede llegar elegido desde la portada (?tema=) o desde la misma página.
+  useEffect(() => {
+    const choose = (value: string | null) => {
+      if (value && charlasTemas.includes(value)) setTema(value);
+    };
+    choose(new URLSearchParams(window.location.search).get("tema"));
+    const onChoose = (event: Event) => choose((event as CustomEvent<string>).detail);
+    window.addEventListener(TOPIC_EVENT, onChoose);
+    return () => window.removeEventListener(TOPIC_EVENT, onChoose);
+  }, []);
 
   const requirementFields = useMemo(() => getRequirementFields(leadType), [leadType]);
 
@@ -68,10 +85,8 @@ export function ServiceLeadForm({
       contact: {
         nombre: String(form.get("nombre") ?? ""),
         empresa: String(form.get("empresa") ?? "") || undefined,
-        cargo: String(form.get("cargo") ?? "") || undefined,
         email: String(form.get("email") ?? ""),
         whatsapp: String(form.get("whatsapp") ?? "") || undefined,
-        ciudad: String(form.get("ciudad") ?? "") || undefined,
       },
       requirements,
       utm: captureUtmContext(),
@@ -108,44 +123,39 @@ export function ServiceLeadForm({
     <form onSubmit={handleSubmit} onFocus={markStarted} className="space-y-6">
       {title && <h3 className="text-xl font-semibold text-ink">{title}</h3>}
 
-      <Field label="¿Qué necesitas?" required>
-        <select
-          name="leadType"
-          required
-          disabled={lockLeadType}
-          value={leadType}
-          onChange={(e: ChangeEvent<HTMLSelectElement>) => setLeadType(e.target.value as LeadType)}
-          className="w-full rounded-lg border border-ink/20 bg-surface px-4 py-3 text-ink disabled:opacity-70"
-        >
-          <option value="" disabled>
-            Selecciona una opción
-          </option>
-          {LEAD_TYPE_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
+      {!lockLeadType && (
+        <Field label="¿Qué necesitas?" required>
+          <select
+            name="leadType"
+            required
+            value={leadType}
+            onChange={(e: ChangeEvent<HTMLSelectElement>) => setLeadType(e.target.value as LeadType)}
+            className={inputClass}
+          >
+            <option value="" disabled>
+              Selecciona una opción
             </option>
-          ))}
-        </select>
-      </Field>
+            {LEAD_TYPE_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+      )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Nombre" required>
-          <input name="nombre" required className={inputClass} />
+          <input name="nombre" required autoComplete="name" className={inputClass} />
         </Field>
-        <Field label="Empresa">
-          <input name="empresa" className={inputClass} />
-        </Field>
-        <Field label="Cargo">
-          <input name="cargo" className={inputClass} />
-        </Field>
-        <Field label="Email" required>
-          <input type="email" name="email" required className={inputClass} />
+        <Field label="Correo" required>
+          <input type="email" name="email" required autoComplete="email" className={inputClass} />
         </Field>
         <Field label="WhatsApp">
-          <input name="whatsapp" className={inputClass} />
+          <input type="tel" name="whatsapp" autoComplete="tel" className={inputClass} />
         </Field>
-        <Field label="Ciudad / País">
-          <input name="ciudad" className={inputClass} />
+        <Field label="Empresa u organización">
+          <input name="empresa" autoComplete="organization" className={inputClass} />
         </Field>
       </div>
 
@@ -154,7 +164,13 @@ export function ServiceLeadForm({
           {requirementFields.map((field) => (
             <Field key={field.name} label={field.label} className={field.fullWidth ? "sm:col-span-2" : undefined}>
               {field.type === "select" ? (
-                <select name={field.name} className={inputClass} defaultValue="">
+                <select
+                  name={field.name}
+                  className={inputClass}
+                  {...(field.name === "temaInteres"
+                    ? { value: tema, onChange: (e: ChangeEvent<HTMLSelectElement>) => setTema(e.target.value) }
+                    : { defaultValue: "" })}
+                >
                   <option value="" disabled>
                     Selecciona una opción
                   </option>
@@ -174,8 +190,8 @@ export function ServiceLeadForm({
         </div>
       )}
 
-      <label className="flex items-start gap-2 text-xs text-ink/70">
-        <input type="checkbox" name="acceptaPrivacidad" required className="mt-0.5" />
+      <label className="flex items-start gap-3 text-sm text-ink/75">
+        <input type="checkbox" name="acceptaPrivacidad" required className="mt-0.5 h-5 w-5 shrink-0 accent-gold" />
         <span>
           Acepto el{" "}
           <a href="/aviso-de-privacidad" target="_blank" className="underline">
@@ -186,21 +202,22 @@ export function ServiceLeadForm({
       </label>
 
       {status === "error" && (
-        <p className="text-sm text-red-600">{errorMessage ?? "No se pudo enviar el formulario. Intenta de nuevo."}</p>
+        <p className="text-sm text-red-400">{errorMessage ?? "No se pudo enviar el formulario. Intenta de nuevo."}</p>
       )}
 
       <button
         type="submit"
-        disabled={status === "submitting" || !leadType}
-        className="w-full rounded-full bg-gold px-6 py-4 text-sm font-semibold uppercase tracking-wide text-paper transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        disabled={status === "submitting"}
+        className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
-        {status === "submitting" ? "Enviando..." : "SOLICITAR INFORMACIÓN →"}
+        {status === "submitting" ? "Enviando..." : submitLabel}
       </button>
     </form>
   );
 }
 
-const inputClass = "w-full rounded-lg border border-ink/20 bg-surface px-4 py-3 text-ink";
+const inputClass =
+  "min-h-[3rem] w-full rounded-lg border border-ink/45 bg-surface px-4 py-3 text-base text-ink transition focus:border-gold";
 
 function Field({
   label,
@@ -214,8 +231,8 @@ function Field({
   className?: string;
 }) {
   return (
-    <label className={`block text-sm ${className ?? ""}`}>
-      <span className="mb-1.5 block font-medium text-ink/80">
+    <label className={`block text-base ${className ?? ""}`}>
+      <span className="mb-1.5 block font-medium text-ink/90">
         {label}
         {required && <span className="text-accent"> *</span>}
       </span>
@@ -236,40 +253,28 @@ function getRequirementFields(leadType: LeadType | ""): RequirementField[] {
   switch (leadType) {
     case "charla":
       return [
+        { name: "temaInteres", label: "Tema", type: "select", options: [...charlasTemas, "Otro tema"] },
         { name: "fechaEvento", label: "Fecha del evento", type: "date" },
         { name: "ciudadEvento", label: "Ciudad" },
-        { name: "asistentes", label: "Número aproximado de asistentes", type: "number" },
-        { name: "tipoAudiencia", label: "Tipo de audiencia" },
-        { name: "temaInteres", label: "Tema de interés" },
-        { name: "duracionEsperada", label: "Duración esperada" },
-        {
-          name: "modalidad",
-          label: "Presencial / virtual",
-          type: "select",
-          options: ["Presencial", "Virtual", "Aún no sé"],
-        },
+        { name: "asistentes", label: "Asistentes (aproximado)", type: "number" },
+        { name: "mensaje", label: "¿Qué quieres lograr con el evento?", type: "textarea", fullWidth: true },
       ];
     case "taller":
       return [
         { name: "participantes", label: "Número de participantes", type: "number" },
-        { name: "objetivo", label: "Objetivo", type: "textarea", fullWidth: true },
-        { name: "tema", label: "Tema" },
-        { name: "duracion", label: "Duración" },
         {
           name: "modalidad",
-          label: "Presencial / virtual",
+          label: "Modalidad",
           type: "select",
           options: ["Presencial", "Virtual", "Aún no sé"],
         },
+        { name: "objetivo", label: "¿Qué debe saber hacer tu equipo al terminar?", type: "textarea", fullWidth: true },
       ];
     case "consultoria":
       return [
-        { name: "area", label: "Área" },
-        { name: "problema", label: "Problema", type: "textarea", fullWidth: true },
+        { name: "problema", label: "¿Qué proceso quieres mejorar?", type: "textarea", fullWidth: true },
         { name: "equipo", label: "Tamaño del equipo" },
-        { name: "tecnologiasActuales", label: "Tecnologías actuales" },
-        { name: "objetivo", label: "Objetivo", type: "textarea", fullWidth: true },
-        { name: "presupuesto", label: "Presupuesto aproximado (opcional)" },
+        { name: "tecnologiasActuales", label: "Herramientas que usan hoy" },
       ];
     default:
       return [{ name: "mensaje", label: "Mensaje", type: "textarea", fullWidth: true }];

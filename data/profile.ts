@@ -1,21 +1,14 @@
 export const profile = {
   name: "Miguel Jarquín",
   title: "Director de Marketing y Posicionamiento de Marca en SOC Asesores",
-  tagline: ["ESTRATEGIA QUE CONECTA.", "MARCAS QUE TRASCIENDEN."],
-  quote:
-    "Impulso estrategias que conectan personas, marcas y resultados. Transformo datos en decisiones y creatividad en valor para construir marcas que dejan huella.",
   summary:
     "Director de Posicionamiento con más de 15 años de experiencia liderando estrategias de branding, marketing, comunicación e innovación en organizaciones públicas y privadas. Especialista en convertir la estrategia en resultados de negocio a través de la integración de creatividad, tecnología, datos y experiencia de cliente.",
-  vision:
-    "Quiero seguir ayudando a construir organizaciones que pongan a las personas al centro, que innoven con propósito y que usen la tecnología para generar un impacto positivo y sostenible.",
   education: [
     "Maestría en Administración, especialidad en Marketing y Publicidad — Universidad La Salle",
     "Maestría en Ciencias Sociales, mención Sociología de la Modernización — Universidad de Chile",
     "Licenciatura en Comunicación Estratégica — UNAM",
     "Especialista en Branding, Análisis de DATA y ciencia de datos — Universidad de Chicago",
   ],
-  dataStatement:
-    "Transformo datos en decisiones y creatividad en valor para construir marcas que dejan huella.",
   contact: {
     email: "mjarquin@socasesores.com.mx",
     phone: "(55) 3242 1257",
@@ -26,10 +19,10 @@ export const profile = {
 };
 
 export const summaryStats = [
-  { value: "+15", label: "años de experiencia" },
-  { value: "+30", label: "proyectos estratégicos" },
-  { value: "+100", label: "campañas nacionales" },
   { value: "+50", label: "eventos y conferencias" },
+  { value: "25", label: "ciudades de México" },
+  { value: "+15", label: "años de experiencia" },
+  { value: "+100", label: "campañas nacionales" },
 ];
 
 export const careerTimeline = [
@@ -67,13 +60,6 @@ export const successCases = [
   },
 ];
 
-export const expertiseAreas = [
-  { name: "Estrategia de marca" },
-  { name: "Posicionamiento de marca" },
-  { name: "E-commerce y retail" },
-  { name: "Marketing digital" },
-  { name: "Comunicación estratégica" },
-];
 
 export const brands = [
   "Nike",
@@ -104,9 +90,3 @@ export const teachingInstitutions = [
   "Universidad del Claustro de Sor Juana",
 ];
 
-export const toolStack = [
-  { group: "IA generativa", items: ["ChatGPT", "Midjourney", "Gemini"] },
-  { group: "Gestión y tecnología", items: ["CRM", "CMS", "ERP", "Automatización"] },
-  { group: "Analítica y marketing", items: ["Google Analytics", "Google Marketing Platform"] },
-  { group: "Productividad", items: ["Microsoft 365", "Google Workspace"] },
-];

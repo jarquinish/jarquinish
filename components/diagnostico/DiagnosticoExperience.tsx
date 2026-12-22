@@ -400,7 +400,7 @@ function ResultScreen({
             onClick={() => onCta("secondary")}
             className="rounded-full border border-ink/25 px-6 py-4 text-sm font-semibold uppercase tracking-wide text-ink transition hover:border-gold hover:text-gold"
           >
-            Recibir mi diagnóstico
+            Revisarlo con Miguel
           </button>
         </div>
       </div>
@@ -504,7 +504,7 @@ function DiagnosticoLeadForm({ result, answers }: { result: DiagnosticoResult; a
 
   return (
     <form onSubmit={handleSubmit} onFocus={markStarted} className="space-y-5">
-      <h3 className="text-lg font-semibold text-ink">Recibe tu diagnóstico completo</h3>
+      <h3 className="text-lg font-semibold text-ink">Revisemos tu diagnóstico</h3>
       <div className="grid gap-4 sm:grid-cols-2">
         <input name="nombre" placeholder="Nombre" required className={inputClass} />
         <input name="empresa" placeholder="Empresa" className={inputClass} />

@@ -21,8 +21,8 @@ const config: Config = {
         muted: "#98A5AA", // Titanium — texto secundario
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
-        body: ["var(--font-body)", "system-ui", "sans-serif"],
+        display: ["var(--font-archivo)", "system-ui", "sans-serif"],
+        body: ["var(--font-archivo)", "system-ui", "sans-serif"],
       },
     },
   },

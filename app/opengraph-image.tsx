@@ -23,7 +23,7 @@ export default function OpengraphImage() {
           Miguel&nbsp;<span style={{ color: "#B89B6A", fontStyle: "italic" }}>Jarquín</span>
         </div>
         <div style={{ marginTop: 28, fontSize: 30, color: "rgba(243,241,235,0.7)" }}>
-          Charlas · Talleres · Consultoría de IA
+          Conferencias y consultoría de inteligencia artificial
         </div>
       </div>
     ),

@@ -32,7 +32,7 @@ export default function TallerDetailPage({ params }: Props) {
           <Link href="/talleres" className="text-sm font-medium text-ink/60 hover:text-ink">
             ← Todos los talleres
           </Link>
-          <h1 className="mt-4 text-3xl font-bold uppercase leading-tight text-ink sm:text-4xl">
+          <h1 className="mt-4 title-xl">
             {taller.nombre}
           </h1>
           <p className="mt-4 text-lg text-ink/70">{taller.objetivo}</p>
@@ -68,7 +68,7 @@ export default function TallerDetailPage({ params }: Props) {
 
       <section className="border-t border-ink/10 bg-surface px-6 py-20">
         <div className="mx-auto max-w-2xl">
-          <h2 className="text-center text-2xl font-bold uppercase text-ink">Cotiza este taller</h2>
+          <h2 className="title-lg text-center">Cotiza este taller</h2>
           <div className="mt-8">
             <ServiceLeadForm
               source={`taller_detail_${taller.slug}`}

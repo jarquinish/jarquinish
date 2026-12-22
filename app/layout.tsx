@@ -1,19 +1,29 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { StickyCTA } from "@/components/StickyCTA";
+import { MobileCTA } from "@/components/MobileCTA";
 import { Analytics } from "@/components/Analytics";
 import { profile } from "@/data/profile";
 
+const archivo = localFont({
+  src: "./fonts/archivo.woff2",
+  variable: "--font-archivo",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  display: "swap",
+});
+
 const SITE_NAME = "Miguel Jarquín";
+const SITE_TITLE = `${SITE_NAME} — Conferencias y consultoría de IA`;
 const SITE_DESCRIPTION =
-  "Charlas, talleres y consultoría de inteligencia artificial aplicada a marketing, ventas y experiencia de cliente.";
+  "Conferencias, talleres y consultoría de inteligencia artificial aplicada a ventas, marketing y operación.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://migueljarquin.com"),
   title: {
-    default: `${SITE_NAME} — Charlas, talleres y consultoría de IA`,
+    default: SITE_TITLE,
     template: "%s | Miguel Jarquín",
   },
   description: SITE_DESCRIPTION,
@@ -21,12 +31,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_MX",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — Charlas, talleres y consultoría de IA`,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Charlas, talleres y consultoría de IA`,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
 };
@@ -48,7 +58,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" className={archivo.variable}>
       <body className="font-body">
         <script
           type="application/ld+json"
@@ -58,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
-        <StickyCTA />
+        <MobileCTA />
       </body>
     </html>
   );

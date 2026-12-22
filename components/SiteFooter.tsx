@@ -1,32 +1,28 @@
 import Link from "next/link";
 import { SocialLinks } from "./SocialLinks";
 
+const LINKS = [
+  { href: "/charlas", label: "Conferencias" },
+  { href: "/consultoria-ia", label: "Consultoría" },
+  { href: "/talleres", label: "Talleres" },
+  { href: "/diagnostico", label: "Diagnóstico gratis" },
+  { href: "/contacto", label: "Contacto" },
+  { href: "/aviso-de-privacidad", label: "Aviso de privacidad" },
+];
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-ink/10 px-6 py-12 pb-24 text-sm text-ink/60 md:pb-12">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-ink/10 py-12 pb-28 text-sm text-ink/70 md:pb-12">
+      <div className="wrap flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <p>© {new Date().getFullYear()} Miguel Jarquín</p>
-        <div className="flex flex-wrap items-center gap-6">
-          <Link href="/diagnostico" className="hover:text-gold">
-            Diagnóstico IA
-          </Link>
-          <Link href="/charlas" className="hover:text-gold">
-            Charlas
-          </Link>
-          <Link href="/talleres" className="hover:text-gold">
-            Talleres
-          </Link>
-          <Link href="/consultoria-ia" className="hover:text-gold">
-            Consultoría de IA
-          </Link>
-          <Link href="/contacto" className="hover:text-gold">
-            Contacto
-          </Link>
-          <Link href="/aviso-de-privacidad" className="hover:text-gold">
-            Aviso de privacidad
-          </Link>
+        <div className="flex flex-wrap gap-x-6 gap-y-3">
+          {LINKS.map((link) => (
+            <Link key={link.href} href={link.href} className="hover:text-ink">
+              {link.label}
+            </Link>
+          ))}
         </div>
-        <SocialLinks className="flex items-center gap-4 text-ink/60" />
+        <SocialLinks className="flex items-center gap-5 text-ink/70" />
       </div>
     </footer>
   );

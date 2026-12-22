@@ -1,39 +1,43 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { charlasAudiencias, charlasFaq, charlasFormatos, charlasTemas } from "@/data/services";
+import { charlasFaq, charlasFormatos, conferencias, otrosTemas } from "@/data/services";
 import { ServiceLeadForm } from "@/components/ServiceLeadForm";
+import { TopicLink } from "@/components/TopicLink";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Reveal } from "@/components/motion/Reveal";
-import { ParallaxImage } from "@/components/motion/ParallaxImage";
-
-const temasIlustrados: Record<string, { src: string; width: number; height: number }> = {
-  "Inteligencia Artificial para potenciar ventas": { src: "/charlas/temas/potenciar-ventas.jpg", width: 492, height: 264 },
-  "IA aplicada al Marketing": { src: "/charlas/temas/marketing.jpg", width: 489, height: 264 },
-  "IA aplicada al sector inmobiliario": { src: "/charlas/temas/sector-inmobiliario.jpg", width: 493, height: 264 },
-  "Marca Personal + Inteligencia Artificial": { src: "/charlas/temas/marca-personal-ia.jpg", width: 492, height: 227 },
-  "Marketing y construcción de marca": { src: "/charlas/temas/construccion-marca.jpg", width: 489, height: 227 },
-  "DATA Driven Marketing": { src: "/charlas/temas/data-driven-marketing.jpg", width: 493, height: 227 },
-  "El futuro del marketing": { src: "/charlas/temas/futuro-marketing.jpg", width: 492, height: 220 },
-  "Inteligencia Artificial para equipos comerciales": { src: "/charlas/temas/equipos-comerciales.jpg", width: 489, height: 220 },
-  "Automatización y nuevas formas de trabajar": { src: "/charlas/temas/automatizacion.jpg", width: 493, height: 220 },
-  "Customer Experience": { src: "/charlas/temas/customer-experience.jpg", width: 742, height: 217 },
-  "Innovación y transformación digital": { src: "/charlas/temas/transformacion-digital.jpg", width: 743, height: 217 },
-};
 
 const galleryPhotos = [
-  { src: "/charlas/charla-03-presentando-ia.jpg", alt: "Miguel Jarquín presentando sobre Inteligencia Artificial" },
-  { src: "/charlas/charla-05-presentando.jpg", alt: "Miguel Jarquín presentando en conferencia de SOC Asesores" },
-  { src: "/charlas/charla-07-auditorio-masivo.jpg", alt: "Miguel Jarquín en escenario ante auditorio masivo" },
-  { src: "/charlas/charla-01-auditorio.jpg", alt: "Auditorio durante una charla de Miguel Jarquín" },
-  { src: "/charlas/charla-04-evento-inmobiliario.jpg", alt: "Charla de Miguel Jarquín en evento del sector inmobiliario" },
-  { src: "/charlas/charla-02-selfie-audiencia.jpg", alt: "Miguel Jarquín con la audiencia después de una charla" },
+  {
+    src: "/charlas/charla-03-presentando-ia.jpg",
+    alt: "Miguel Jarquín en el escenario explicando qué es la inteligencia artificial",
+    className: "row-span-2",
+    position: "object-[55%_40%]",
+  },
+  {
+    src: "/charlas/charla-01-auditorio.jpg",
+    alt: "Público durante una conferencia de Miguel Jarquín",
+    className: "",
+    position: "object-[50%_60%]",
+  },
+  {
+    src: "/charlas/charla-04-evento-inmobiliario.jpg",
+    alt: "Conferencia de Miguel Jarquín en un evento del sector inmobiliario",
+    className: "",
+    position: "object-center",
+  },
+  {
+    src: "/charlas/charla-07-auditorio-masivo.jpg",
+    alt: "Miguel Jarquín, a la derecha, en el escenario de un auditorio lleno",
+    className: "col-span-2",
+    position: "object-[60%_50%]",
+  },
 ];
 
 export const metadata: Metadata = {
-  title: "Charlas y conferencias",
+  title: "Conferencias de inteligencia artificial, ventas y marketing",
   description:
-    "Charlas y conferencias sobre inteligencia artificial, marketing y marca personal para empresas, asociaciones, universidades y eventos.",
+    "Conferencias de Miguel Jarquín sobre inteligencia artificial, ventas, marketing y marca personal para empresas, asociaciones, universidades y eventos.",
   alternates: { canonical: "/charlas" },
 };
 
@@ -42,162 +46,149 @@ export default function CharlasPage() {
     <>
       <PageViewTracker event="speaker_page_view" />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden px-6 py-28 sm:py-40">
-        <div className="absolute inset-0">
-          <ParallaxImage
-            src="/charlas/charla-07-auditorio-masivo.jpg"
-            alt="Miguel Jarquín presentando ante un auditorio masivo"
+      <section className="wrap grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.08fr_1fr] lg:items-center">
+        <div>
+          <h1 className="title-xl">Para entender lo que viene y saber qué hacer con ello</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/80 sm:text-xl">
+            Conferencias sobre inteligencia artificial, ventas y marketing, en lenguaje claro y con
+            ejemplos que tu audiencia reconoce.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#contratar" className="btn-primary">
+              Consultar mi fecha
+            </a>
+            <a href="#temas" className="btn-secondary">
+              Ver los temas
+            </a>
+          </div>
+        </div>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+          <Image
+            src="/charlas/charla-05-presentando.jpg"
+            alt="Miguel Jarquín durante una conferencia, micrófono en mano, frente al público"
+            fill
             priority
-            className="h-full w-full"
-            strength={40}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className="object-cover"
           />
         </div>
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-paper/95 via-paper/70 to-paper/50" />
-        <Reveal className="relative mx-auto max-w-4xl text-center">
-          <h1 className="text-3xl font-bold uppercase leading-tight tracking-tight text-ink sm:text-5xl">
-            Charlas para entender
-            <br />
-            lo que viene
-            <br />y saber qué hacer con ello.
-          </h1>
-        </Reveal>
       </section>
 
-      {/* Temas */}
-      <section className="border-t border-ink/10 px-6 py-16">
-        <div className="mx-auto max-w-5xl">
-          <Reveal>
-            <h2 className="text-2xl font-bold uppercase text-ink">Temáticas posibles</h2>
-          </Reveal>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {charlasTemas.map((tema, i) => {
-              const ilustracion = temasIlustrados[tema];
-              if (!ilustracion) return null;
-              return (
-                <Reveal key={tema} delay={i * 0.05} scale={0.96}>
-                  <div className="overflow-hidden rounded-2xl border border-ink/10 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-                    <Image
-                      src={ilustracion.src}
-                      alt={tema}
-                      width={ilustracion.width}
-                      height={ilustracion.height}
-                      sizes="(min-width: 640px) 50vw, 100vw"
-                      className="h-auto w-full"
-                    />
-                  </div>
-                </Reveal>
-              );
-            })}
+      <section id="temas" className="border-t border-ink/10 py-20 sm:py-24">
+        <div className="wrap">
+          <h2 className="title-lg">Elige el tema de tu evento</h2>
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
+            {conferencias.map((c) => (
+              <article key={c.tema} className="flex flex-col rounded-xl bg-surface p-7 sm:p-9">
+                <h3 className="title-md text-2xl sm:text-3xl">{c.tema}</h3>
+                <p className="mt-4 flex-1 text-lg text-ink/80">{c.promesa}</p>
+                <p className="mt-6 text-ink/65">Para: {c.para.charAt(0).toLowerCase() + c.para.slice(1)}</p>
+                <TopicLink
+                  tema={c.tema}
+                  className="mt-6 inline-block self-start border-b border-gold pb-1 font-semibold text-gold transition hover:text-ink"
+                >
+                  Solicitar esta conferencia
+                </TopicLink>
+              </article>
+            ))}
           </div>
-          <p className="mt-3 text-center text-xs text-ink/40">Ilustraciones generadas con IA</p>
+
+          <h3 className="title-md mt-14">También puedo hablar de</h3>
+          <ul className="mt-5 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            {otrosTemas.map((tema) => (
+              <li key={tema} className="border-b border-ink/15">
+                <TopicLink tema={tema} className="block py-4 text-ink/80 transition hover:text-gold">
+                  {tema}
+                </TopicLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Audiencias */}
-      <section className="px-6 py-16">
-        <div className="mx-auto max-w-4xl">
-          <Reveal>
-            <h2 className="text-2xl font-bold uppercase text-ink">Audiencias</h2>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {charlasAudiencias.map((audiencia) => (
-                <span key={audiencia} className="rounded-full border border-ink/15 px-4 py-2 text-sm text-ink/80">
-                  {audiencia}
-                </span>
+      <section className="pb-20 sm:pb-24">
+        <div className="wrap">
+          <h2 className="title-lg max-w-2xl">De un salón con tu equipo a un auditorio lleno</h2>
+          <p className="mt-5 max-w-2xl text-lg text-ink/75">
+            He compartido estos temas en empresas, asociaciones y foros de industria, en 25
+            ciudades de México.
+          </p>
+          <Reveal className="mt-10 grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[15rem] sm:gap-4 lg:grid-cols-3 lg:[&>*:last-child]:col-span-2">
+            {galleryPhotos.map((photo) => (
+              <div key={photo.src} className={`relative overflow-hidden rounded-xl ${photo.className}`}>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className={`object-cover ${photo.position}`}
+                />
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-carbon py-20 sm:py-24">
+        <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="title-lg">Formatos</h2>
+            <dl className="mt-8 divide-y divide-ink/15 border-y border-ink/15">
+              {charlasFormatos.map((f) => (
+                <div key={f.nombre} className="py-5">
+                  <dt className="title-md">{f.nombre}</dt>
+                  <dd className="mt-1.5 text-ink/75">{f.detalle}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 text-ink/75">Todos pueden ser presenciales o virtuales.</p>
+
+            <h2 className="title-md mt-12">Para quién</h2>
+            <p className="mt-3 text-ink/75">
+              Equipos comerciales y de marketing, corporativos, asociaciones, universidades y
+              organizadores de congresos.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="title-lg">Preguntas frecuentes</h2>
+            <div className="mt-8 divide-y divide-ink/15 border-y border-ink/15">
+              {charlasFaq.map((item) => (
+                <details key={item.question} className="group py-5">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                    {item.question}
+                    <span aria-hidden className="text-2xl leading-6 text-gold transition group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 pr-10 text-ink/75">{item.answer}</p>
+                </details>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Formatos */}
-      <section className="px-6 py-16">
-        <div className="mx-auto grid max-w-5xl items-center gap-12 sm:grid-cols-2">
-          <Reveal>
-            <h2 className="text-2xl font-bold uppercase text-ink">Formatos</h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {charlasFormatos.map((formato) => (
-                <li key={formato} className="rounded-lg border border-ink/10 bg-surface px-4 py-3 text-sm text-ink/80">
-                  {formato}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal delay={0.15} scale={0.96} className="relative mx-auto aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-xl">
-            <ParallaxImage
-              src="/stock/ecommerce-marketing.jpg"
-              alt="Marketing digital y comercio electrónico"
-              sizes="(min-width: 640px) 500px, 90vw"
-              className="h-full w-full"
-              strength={25}
-            />
-          </Reveal>
-        </div>
-        <p className="mt-2 text-center text-xs text-ink/40">Imagen de stock</p>
-      </section>
-
-      {/* Experiencia como speaker / eventos */}
-      <section className="px-6 py-16">
-        <div className="mx-auto max-w-5xl">
-          <Reveal>
-            <h2 className="text-2xl font-bold uppercase text-ink">Experiencia como speaker</h2>
-            <p className="mt-4 text-ink/70">
-              He compartido estos temas en empresas, asociaciones y foros de industria, ante
-              audiencias de decenas a miles de personas. Escríbeme para conocer referencias y
-              eventos recientes según el tipo de audiencia que buscas.
+      <section id="contratar" className="py-20 sm:py-28">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <div>
+            <h2 className="title-lg">Cuéntame de tu evento</h2>
+            <p className="mt-5 max-w-md text-lg text-ink/75">
+              Con la fecha, la ciudad y el tema puedo responderte con disponibilidad y una propuesta.
+              Si aún no tienes todo definido, escríbeme igual.
             </p>
-          </Reveal>
-
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {galleryPhotos.map((photo, i) => (
-              <Reveal key={photo.src} delay={i * 0.08} scale={0.92}>
-                <div className="group relative aspect-[4/3] overflow-hidden rounded-xl">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(min-width: 640px) 33vw, 50vw"
-                    className="object-cover transition duration-500 group-hover:scale-110"
-                  />
-                </div>
-              </Reveal>
-            ))}
+            <div className="mt-8">
+              <WhatsAppCTA source="charla" />
+            </div>
           </div>
+          <ServiceLeadForm
+            source="charlas_page"
+            defaultLeadType="charla"
+            lockLeadType
+            title=""
+            submitLabel="Consultar disponibilidad"
+          />
         </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="border-t border-ink/10 px-6 py-16">
-        <div className="mx-auto max-w-4xl">
-          <Reveal>
-            <h2 className="text-2xl font-bold uppercase text-ink">Preguntas frecuentes</h2>
-          </Reveal>
-          <div className="mt-6 space-y-6">
-            {charlasFaq.map((item, i) => (
-              <Reveal key={item.question} delay={i * 0.06}>
-                <h3 className="font-semibold text-ink">{item.question}</h3>
-                <p className="mt-1 text-sm text-ink/70">{item.answer}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA contratación */}
-      <section id="contratar" className="border-t border-ink/10 bg-surface px-6 py-20">
-        <Reveal className="mx-auto max-w-2xl">
-          <h2 className="text-center text-2xl font-bold uppercase text-ink">Contrata una charla</h2>
-          <p className="mt-2 text-center text-ink/60">
-            Cuéntame sobre tu evento, audiencia y objetivo.
-          </p>
-          <div className="mt-8">
-            <ServiceLeadForm source="charlas_page" defaultLeadType="charla" lockLeadType title="" />
-          </div>
-          <div className="mt-6 text-center">
-            <WhatsAppCTA source="charla" />
-          </div>
-        </Reveal>
       </section>
     </>
   );

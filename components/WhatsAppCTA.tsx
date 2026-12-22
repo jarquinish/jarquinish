@@ -10,10 +10,10 @@ type Props = {
 };
 
 const DEFAULT_LABELS: Record<WhatsappSource, string> = {
-  charla: "HABLEMOS POR WHATSAPP →",
-  taller: "HABLEMOS POR WHATSAPP →",
-  ia: "HABLEMOS POR WHATSAPP →",
-  general: "HABLEMOS POR WHATSAPP →",
+  charla: "Hablemos por WhatsApp",
+  taller: "Hablemos por WhatsApp",
+  ia: "Hablemos por WhatsApp",
+  general: "Hablemos por WhatsApp",
 };
 
 export function WhatsAppCTA({ source, label, className }: Props) {
@@ -29,7 +29,7 @@ export function WhatsAppCTA({ source, label, className }: Props) {
       onClick={() => trackEvent("whatsapp_click", { source })}
       className={
         className ??
-        "inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-4 text-sm font-semibold uppercase tracking-wide text-ink transition hover:border-gold hover:text-gold"
+        "btn-secondary"
       }
     >
       {label ?? DEFAULT_LABELS[source]}
